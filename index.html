@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Freida Rodrigues | Portfolio</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Cuprum:wght@700&family=Figtree:wght@700&family=Poppins:wght@400&family=Libre+Caslon+Text&family=Teko:wght@400&display=swap" rel="stylesheet" />
+
+<style>
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #000;
+    color: white;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem;
+    background-color: #1c1c1c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-family: 'Figtree', sans-serif;
+    font-size: 1.2rem;
+    position: relative;
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #14BF8F;
+    bottom: -5px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Hero (About) Two-Column Layout */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 5rem 2rem;
+    animation: fadeIn 1.5s ease;
+    background-color: #000;
+}
+.hero-left {
+    flex: 1 1 50%;
+    max-width: 600px;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+#tsparticles {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-left h2 {
+    color: #14BF8F;
+    font-family: 'Cuprum', sans-serif;
+    font-size: 1.5rem;
+}
+.hero-left h1 {
+    font-family: 'Cuprum', sans-serif;
+    font-size: 4rem;
+    margin-top: 0.5rem;
+}
+.hero-left p {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+.hire-me-btn {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.8rem 2.2rem;
+    border: 2px solid #14BF8F;
+    color: #14BF8F;
+    background: transparent;
+    border-radius: 7px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+.hire-me-btn:hover {
+    background: #14BF8F;
+    color: #000;
+}
+
+/* Creative Right Side */
+.hero-right {
+    flex: 1 1 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.code-illustration {
+    animation: float 3.5s ease-in-out infinite;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0px);}
+    50% { transform: translateY(-12px);}
+}
+
+/* Section Headings */
+section h2 {
+    color: #14BF8F;
+    font-family: 'Cuprum', sans-serif;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+/* Skills */
+#skills {
+    padding: 3rem 2rem;
+}
+
+.skills-intro {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+}
+
+.skills-intro h3 {
+    color: #14BF8F;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.skills-intro p {
+    color: #ccc;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.skill-card {
+    width: 110px;
+    height: 110px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    position: relative;
+    clip-path: polygon(
+        30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%
+    );
+    transition: transform 0.6s ease;
+}
+
+.skill-card:hover {
+    transform: rotate(360deg);
+    box-shadow: 0 15px 35px rgba(20, 191, 143, 0.6);
+}
+
+.skill-card svg {
+    position: relative;
+    z-index: 2;
+    width: 55px;
+    height: 55px;
+}
+
+.skill-card img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+/* Work Experience Timeline */
+#experience {
+    padding: 5rem 2rem;
+    background-color: #000;
+}
+
+.experience-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.experience-header .small-title {
+    color: #888;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+}
+
+.experience-header h2 {
+    font-size: 4rem;
+    font-weight: 900;
+    color: white;
+}
+
+.timeline {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #14BF8F, #0ea578);
+    z-index: 0;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-content {
+    width: 45%;
+    background: linear-gradient(135deg, #1e2139 0%, #2a2d4a 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(20, 191, 143, 0.3);
+}
+
+.timeline-content h3 {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content h4 {
+    font-size: 1.1rem;
+    color: #b8b8d1;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.timeline-content li {
+    color: #ccc;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.6;
+}
+
+.timeline-content li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #14BF8F;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.timeline-dot {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    box-shadow: 0 0 0 8px #000, 0 0 20px rgba(20, 191, 143, 0.5);
+}
+
+.timeline-dot svg {
+    width: 40px;
+    height: 40px;
+}
+
+.timeline-date {
+    width: 45%;
+    text-align: center;
+    color: #888;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.timeline-item:nth-child(even) .timeline-date {
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .timeline-line {
+        left: 40px;
+    }
+    
+    .timeline-item {
+        flex-direction: column !important;
+        padding-left: 100px;
+    }
+    
+    .timeline-item:nth-child(even) {
+        flex-direction: column !important;
+    }
+    
+    .timeline-content {
+        width: 100%;
+    }
+    
+    .timeline-dot {
+        left: 40px;
+    }
+    
+    .timeline-date {
+        width: 100%;
+        text-align: left;
+        margin-bottom: 1rem;
+    }
+}
+
+/* Projects */
+#projects {
+    padding: 3rem 2rem;
+}
+
+.portfolio-intro {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 2rem;
+}
+
+.portfolio-intro .small-title {
+    color: #14BF8F;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+}
+
+.portfolio-intro h2 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.portfolio-intro p {
+    color: #ccc;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.project {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 25px;
+    overflow: hidden;
+    transition: transform 0.5s ease, box-shadow 0.3s ease;
+    position: relative;
+    padding: 0;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.project:hover {
+    box-shadow: 0 15px 40px rgba(20, 191, 143, 0.3);
+}
+
+.project-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 20px;
+    margin: 20px 20px 0 20px;
+    width: calc(100% - 40px);
+}
+
+.project img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project:hover img {
+    transform: scale(1.1);
+}
+
+.link-icon {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    width: 45px;
+    height: 45px;
+    background: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: background 0.3s ease;
+}
+
+.link-icon:hover {
+    background: #14BF8F;
+}
+
+.link-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: white;
+    fill: none;
+}
+
+.project-info {
+    padding: 2rem;
+    color: white;
+}
+
+.project-info h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.project-info p {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.project-tags span {
+    color: #14BF8F;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Contact Form */
+.contact {
+    padding: 5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+#contact-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(20, 191, 143, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.contact-left {
+    flex: 1;
+    max-width: 600px;
+    z-index: 1;
+    position: relative;
+}
+
+.contact-left .section-label {
+    color: #888;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+}
+
+.contact-left h2 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    text-align: left;
+    color: white;
+}
+
+.contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+input, textarea {
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background: #1a1a1a;
+    color: white;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #666;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #14BF8F;
+    background: #222;
+}
+
+button {
+    background: #14BF8F;
+    color: #000;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    border: none;
+    font-family: 'Figtree', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    align-self: flex-start;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(20, 191, 143, 0.4);
+}
+
+.contact-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+#sphere-container {
+    width: 500px;
+    height: 500px;
+    position: relative;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Layout */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-left, .hero-right {
+        max-width: 100%;
+    }
+    
+    .contact {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .contact-left h2 {
+        text-align: center;
+    }
+    
+    button {
+        align-self: center;
+    }
+    
+    #sphere-container {
+        width: 350px;
+        height: 350px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- About (Hero) -->
+<section class="hero" id="about">
+    <div class="hero-left">
+        <!-- Particle container -->
+        <div id="tsparticles"></div>
+        <h2>Hi THERE, I'M</h2>
+        <h1>Freida Rodrigues</h1>
+        <p>Hi! I'm Freida, a second-year BTech Computer Science Engineering student at Christ University. I enjoy blending creativity with code to craft simple, aesthetic websites using HTML, CSS, and JavaScript. My work reflects a growing focus on UI design as well.</p>
+        <a href="#contact" class="hire-me-btn">LET'S CONNECT</a>
+    </div>
+    <div class="hero-right">
+        <div class="code-illustration">
+            <!-- Simple SVG Code Illustration -->
+            <svg width="320" height="220" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="30" y="60" width="180" height="110" rx="15" fill="#161B22"/>
+                <rect x="55" y="80" width="130" height="15" rx="7" fill="#14BF8F" opacity="0.3"/>
+                <rect x="55" y="105" width="90" height="15" rx="7" fill="#cfcfcf" opacity="0.4"/>
+                <rect x="55" y="130" width="110" height="15" rx="7" fill="#cfcfcf" opacity="0.2"/>
+                <ellipse cx="240" cy="70" rx="28" ry="20" fill="#14BF8F" opacity="0.2"/>
+                <ellipse cx="240" cy="120" rx="18" ry="12" fill="#fff" opacity="0.3"/>
+                <rect x="95" y="180" width="60" height="10" rx="5" fill="#161B22" opacity="0.8"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>MY SKILLS</h2>
+    <div class="skills-intro">
+        <h3>The Software Programs I Am Proficient In</h3>
+     </div>
+    <div class="skills">
+        <div class="skill-card">
+            <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 10h50v50H10z" fill="#E44D26"/>
+                <path d="M15 55l3-35h34l3 35-17 5z" fill="#F16529"/>
+                <text x="35" y="42" font-size="24" fill="white" text-anchor="middle" font-family="Arial" font-weight="bold">5</text>
+            </svg>
+        </div>
+        <div class="skill-card">
+            <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="70" rx="8" fill="#1572B6"/>
+                <text x="35" y="48" font-size="32" fill="white" text-anchor="middle" font-family="Arial" font-weight="bold">CSS</text>
+            </svg>
+        </div>
+        <div class="skill-card">
+            <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="70" rx="8" fill="#F7DF1E"/>
+                <text x="35" y="48" font-size="28" fill="#323330" text-anchor="middle" font-family="Arial" font-weight="bold">JS</text>
+            </svg>
+        </div>
+        <div class="skill-card">
+            <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="70" rx="8" fill="#FF61F6"/>
+                <text x="35" y="48" font-size="28" fill="white" text-anchor="middle" font-family="Arial" font-weight="bold">UI</text>
+            </svg>
+        </div>
+        <div class="skill-card">
+            <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="70" rx="8" fill="#00C4CC"/>
+                <text x="35" y="48" font-size="28" fill="white" text-anchor="middle" font-family="Arial" font-weight="bold">UX</text>
+            </svg>
+        </div>
+        <div class="skill-card">
+            <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="70" rx="8" fill="#007396"/>
+                <path d="M25 45c0 0 2-1 5-1s5 1 5 1" stroke="white" stroke-width="2" fill="none"/>
+                <path d="M22 40c0 0 3-2 8-2s8 2 8 2" stroke="white" stroke-width="2" fill="none"/>
+                <path d="M30 25c2-3 1-5 1-5s4 2 2 6c-1.5 3-4 4-4 7" stroke="#EA2D2E" stroke-width="2" fill="none"/>
+                <ellipse cx="35" cy="50" rx="12" ry="3" fill="white" opacity="0.3"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Work Experience -->
+<section id="experience">
+    <div class="experience-header">
+        <div class="small-title">WHAT I HAVE DONE SO FAR</div>
+        <h2>Clubs I have been a part of</h2>
+    </div>
+    
+    <div class="timeline">
+        <div class="timeline-line"></div>
+        
+        <!-- Experience 1 -->
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h3>CSE Media Team</h3>
+                <h4>Christ University</h4>
+                <ul>
+                    <li>Creating engaging visual content and managing social media presence for the Computer Science department.</li>
+                    <li>Collaborating with team members to design graphics, videos, and promotional materials for events and announcements.</li>
+                    <li>Implementing content strategies to increase student engagement and showcase departmental achievements.</li>
+                </ul>
+            </div>
+            <div class="timeline-dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#14BF8F" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5" fill="#14BF8F"/>
+                    <path d="M21 15l-5-5L5 21"/>
+                </svg>
+            </div>
+            <div class="timeline-date">Present</div>
+        </div>
+        
+        <!-- Experience 2 -->
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h3>CSA - Social Entrepreneurship</h3>
+                <h4>Christ University</h4>
+                <ul>
+                    <li>Contributing to social entrepreneurship initiatives focused on creating positive community impact.</li>
+                    <li>Participating in project development and implementation of sustainable business solutions.</li>
+                    <li>Working with diverse teams to address social challenges through innovative entrepreneurial approaches.</li>
+                </ul>
+            </div>
+            <div class="timeline-dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#14BF8F" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <div class="timeline-date">Present</div>
+        </div>
+        
+        <!-- Experience 3 -->
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h3>SDG Cell</h3>
+                <h4>Christ University</h4>
+                <ul>
+                    <li>Gained hands-on experience in web development, working on real-world projects and applications.</li>
+                    <li>Applied HTML, CSS, and JavaScript skills to build responsive and user-friendly web interfaces.</li>
+                    <li>Collaborated with mentors and team members to understand industry best practices and development workflows.</li>
+                </ul>
+            </div>
+            <div class="timeline-dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#14BF8F" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                </svg>
+            </div>
+            <div class="timeline-date">October 2024</div>
+        </div>
+    </div>
+</section>
+
+<!-- Work Experience -->
+<section id="experience">
+    <div class="experience-header">
+        <div class="small-title">WHAT I HAVE DONE SO FAR</div>
+        <h2>Work Experience.</h2>
+    </div>
+    
+    <div class="timeline">
+        <div class="timeline-line"></div>
+        
+        <!-- Experience 1 -->
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h3>Mesanite</h3>
+                <h4>ML Internship-3 months</h4>
+                <ul>
+                    <li>Creating engaging visual content and managing social media presence for the Computer Science department.</li>
+                    <li>Collaborating with team members to design graphics, videos, and promotional materials for events and announcements.</li>
+                    <li>Implementing content strategies to increase student engagement and showcase departmental achievements.</li>
+                </ul>
+            </div>
+            <div class="timeline-dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#14BF8F" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5" fill="#14BF8F"/>
+                    <path d="M21 15l-5-5L5 21"/>
+                </svg>
+            </div>
+            <div class="timeline-date">Present</div>
+        </div>
+        
+        
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <div class="portfolio-intro">
+        <div class="small-title">MY WORK</div>
+        <h2>Portfolio.</h2>
+        <p>The following is a collection of my latest and most meaningful projects. Each piece is unique in style and content and represents a distinct moment in my career.</p>
+        <p>These projects represent the culmination of my career thus far. They are a testament to my passion for creativity and my dedication to pushing the boundaries of what is possible.</p>
+        <p>I can't wait to see what the future holds and to continue to create work that inspires and challenges me and those around me.</p>
+    </div>
+    
+    <div class="projects">
+        <div class="project">
+            <div class="project-image">
+                <img src="Frame 1 (1).png" alt="Pet Grooming" />
+                <div class="link-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="project-info">
+                <h3>Blazzy - Pet Grooming</h3>
+                <p>Gentle grooming, happy pets. Personalized care to keep your furry friends looking and feeling their best.</p>
+                <div class="project-tags">
+                    <span>#webdesign</span>
+                    <span>#ui/ux</span>
+                    <span>#html</span>
+                    <span>#css</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project">
+            <div class="project-image">
+                <img src="Capture12345.PNG" alt="Band Website" />
+                <div class="link-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="project-info">
+                <h3>Dawson Hollow - Band Website</h3>
+                <p>Website redesign project for a band, making it modern and engaging while preserving the original vibe.</p>
+                <div class="project-tags">
+                    <span>#webdevelopment</span>
+                    <span>#redesign</span>
+                    <span>#javascript</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project">
+            <div class="project-image">
+                <img src="Frame 1 (1).png" alt="E-commerce Platform" />
+                <div class="link-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="project-info">
+                <h3>Promptify-A Prompt enhancer ML model</h3>
+                <p>Modern shopping experience with seamless checkout and intuitive product browsing interface.</p>
+                <div class="project-tags">
+                    <span>#ecommerce</span>
+                    <span>#responsive</span>
+                    <span>#ux</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <div id="contact-stars"></div>
+    <div class="contact-left">
+        <div class="section-label">GET IN TOUCH</div>
+        <h2>Contact.</h2>
+        <form>
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="What do I call you?" required />
+            </div>
+            <div class="form-group">
+                <label>Your email</label>
+                <input type="email" placeholder="What's your email address?" required />
+            </div>
+            <div class="form-group">
+                <label>Your Message</label>
+                <textarea rows="5" placeholder="How can I help you?"></textarea>
+            </div>
+            <button type="submit">SEND MESSAGE</button>
+        </form>
+    </div>
+    <div class="contact-right">
+        <div id="sphere-container"></div>
+    </div>
+</section>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.10.1/tsparticles.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+// Wait for everything to load
+window.addEventListener('DOMContentLoaded', function() {
+  
+  // Add 3D tilt effect to project cards
+  const projects = document.querySelectorAll('.project');
+  
+  projects.forEach(project => {
+    project.addEventListener('mousemove', (e) => {
+      const rect = project.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const rotateX = (y - centerY) / 10;
+      const rotateY = (centerX - x) / 10;
+      
+      project.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+    });
+    
+    project.addEventListener('mouseleave', () => {
+      project.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+    });
+  });
+  
+  // tsParticles for hero section
+  if (typeof tsParticles !== 'undefined') {
+    tsParticles.load("tsparticles", {
+      fullScreen: { enable: false },
+      particles: {
+        number: { value: 50, density: { enable: true, area: 800 } },
+        color: { value: "#14BF8F" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5 },
+        size: { value: 3, random: true },
+        move: { enable: true, speed: 2, direction: "none", outModes: { default: "bounce" } }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: true, mode: "repulse" },
+          onclick: { enable: false }
+        },
+        modes: {
+          repulse: { distance: 120, duration: 0.4 }
+        }
+      },
+      detectRetina: true
+    });
+
+    // tsParticles for contact section stars
+    tsParticles.load("contact-stars", {
+      fullScreen: { enable: false },
+      particles: {
+        number: { value: 100, density: { enable: true, area: 1000 } },
+        color: { value: "#ffffff" },
+        shape: { type: "circle" },
+        opacity: { 
+          value: 0.8,
+          random: true,
+          animation: {
+            enable: true,
+            speed: 1,
+            minimumValue: 0.1,
+            sync: false
+          }
+        },
+        size: { 
+          value: 2, 
+          random: true,
+          animation: {
+            enable: true,
+            speed: 2,
+            minimumValue: 0.5,
+            sync: false
+          }
+        },
+        move: { 
+          enable: true, 
+          speed: 0.5, 
+          direction: "none",
+          random: true,
+          straight: false,
+          outModes: { default: "out" }
+        }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: false },
+          onclick: { enable: false }
+        }
+      },
+      detectRetina: true
+    });
+  }
+
+  // Three.js Sphere for contact section
+  if (typeof THREE !== 'undefined') {
+    const container = document.getElementById('sphere-container');
+    
+    if (container) {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ 
+        antialias: true, 
+        alpha: true 
+      });
+      
+      const size = window.innerWidth <= 900 ? 350 : 500;
+      renderer.setSize(size, size);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.appendChild(renderer.domElement);
+
+      // Mouse tracking for interactivity
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetRotationX = 0;
+      let targetRotationY = 0;
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouseY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        targetRotationX = mouseY * 0.5;
+        targetRotationY = mouseX * 0.5;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        targetRotationX = 0;
+        targetRotationY = 0;
+      });
+
+      // Create glowing sphere with displacement for warping
+      const sphereGeometry = new THREE.SphereGeometry(2, 64, 64);
+      
+      // Store original positions for morphing
+      const positionAttribute = sphereGeometry.attributes.position;
+      const originalPositions = [];
+      for (let i = 0; i < positionAttribute.count; i++) {
+        originalPositions.push({
+          x: positionAttribute.getX(i),
+          y: positionAttribute.getY(i),
+          z: positionAttribute.getZ(i)
+        });
+      }
+      
+      const sphereMaterial = new THREE.MeshPhongMaterial({
+        color: 0x14BF8F,
+        emissive: 0x14BF8F,
+        emissiveIntensity: 0.4,
+        shininess: 100,
+        transparent: true,
+        opacity: 0.9
+      });
+      const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+      scene.add(sphere);
+
+      // Add rotating rings
+      const ringCount = 8;
+      const rings = [];
+      
+      for (let i = 0; i < ringCount; i++) {
+        const ringGeometry = new THREE.TorusGeometry(2.5 + i * 0.3, 0.08, 16, 100);
+        const hue = 0.5 + (i / ringCount) * 0.3;
+        const ringMaterial = new THREE.MeshPhongMaterial({
+          color: new THREE.Color().setHSL(hue, 0.8, 0.6),
+          emissive: new THREE.Color().setHSL(hue, 0.8, 0.4),
+          emissiveIntensity: 0.5,
+          transparent: true,
+          opacity: 0.7
+        });
+        const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+        ring.rotation.x = Math.PI / 2 + (Math.random() - 0.5) * 0.5;
+        ring.rotation.y = (Math.random() - 0.5) * 0.5;
+        rings.push(ring);
+        scene.add(ring);
+      }
+
+      // Lighting
+      const light1 = new THREE.PointLight(0x14BF8F, 2, 100);
+      light1.position.set(5, 5, 5);
+      scene.add(light1);
+
+      const light2 = new THREE.PointLight(0xff61f6, 1.5, 100);
+      light2.position.set(-5, -5, 5);
+      scene.add(light2);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+      scene.add(ambientLight);
+
+      camera.position.z = 8;
+
+      // Current rotation values
+      let currentRotationX = 0;
+      let currentRotationY = 0;
+      let isHovering = false;
+      
+      container.addEventListener('mouseenter', () => {
+        isHovering = true;
+      });
+      
+      container.addEventListener('mouseleave', () => {
+        isHovering = false;
+      });
+
+      // Animation loop
+      let time = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        time += 0.01;
+
+        // Smooth rotation interpolation
+        currentRotationX += (targetRotationX - currentRotationX) * 0.05;
+        currentRotationY += (targetRotationY - currentRotationY) * 0.05;
+
+        // Apply hover effect - warp the sphere
+        if (isHovering) {
+          const position = sphereGeometry.attributes.position;
+          for (let i = 0; i < position.count; i++) {
+            const original = originalPositions[i];
+            const distance = Math.sqrt(
+              original.x * original.x + 
+              original.y * original.y + 
+              original.z * original.z
+            );
+            
+            // Create warping effect based on mouse position and time
+            const warpAmount = Math.sin(time * 2 + i * 0.1) * 0.1;
+            const mouseInfluence = (mouseX * original.x + mouseY * original.y) * 0.3;
+            
+            position.setX(i, original.x * (1 + warpAmount + mouseInfluence));
+            position.setY(i, original.y * (1 + warpAmount + mouseInfluence));
+            position.setZ(i, original.z * (1 + warpAmount + mouseInfluence));
+          }
+          position.needsUpdate = true;
+        } else {
+          // Reset to original shape when not hovering
+          const position = sphereGeometry.attributes.position;
+          for (let i = 0; i < position.count; i++) {
+            const original = originalPositions[i];
+            const current = {
+              x: position.getX(i),
+              y: position.getY(i),
+              z: position.getZ(i)
+            };
+            
+            position.setX(i, current.x + (original.x - current.x) * 0.1);
+            position.setY(i, current.y + (original.y - current.y) * 0.1);
+            position.setZ(i, current.z + (original.z - current.z) * 0.1);
+          }
+          position.needsUpdate = true;
+        }
+
+        // Rotate sphere with mouse influence
+        sphere.rotation.y += 0.005 + currentRotationY * 0.02;
+        sphere.rotation.x += 0.002 + currentRotationX * 0.02;
+
+        // Animate rings
+        rings.forEach((ring, index) => {
+          ring.rotation.z += 0.002 + index * 0.0005;
+          ring.rotation.y = Math.sin(time + index) * 0.3;
+        });
+
+        // Move lights
+        light1.position.x = Math.sin(time) * 5;
+        light1.position.y = Math.cos(time) * 5;
+        
+        light2.position.x = Math.cos(time * 0.7) * 5;
+        light2.position.y = Math.sin(time * 0.7) * 5;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // Handle window resize
+      window.addEventListener('resize', () => {
+        const newSize = window.innerWidth <= 900 ? 350 : 500;
+        renderer.setSize(newSize, newSize);
+        renderer.render(scene, camera);
+      });
+    }
+  }
+});
+</script>
+
+</body>
+</html>
